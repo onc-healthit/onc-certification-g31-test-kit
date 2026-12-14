@@ -58,7 +58,7 @@ The following steps necessary to complete certification testing are described in
 *   [Step 4: Scenarios](#step-4-scenarios)
 *   [Step 5: Cross-Invocation Requirements](#step-5-cross-invocation-requirements)
 *   [Step 6: Client FHIR API](#step-6-client-fhir-api)
-*   [Step 7: Visual Inspection and Attestation](#step-7-visual-inspection-and-attestation)
+*   [Step 7: Attestation of Additional Behavior](#step-7-attestation-of-additional-behavior)
 *   [Step 8: Results Review](#step-8-results-review)
 
 Most steps of this walkthrough include
@@ -94,7 +94,7 @@ of the criterion:
     elements.
 2.  **FHIR API** - Inferno queries the Health IT Module's own FHIR server to confirm
     it exposes the US Core APIs that CRD services rely on.
-3.  **Visual Inspection and Attestation** - the tester confirms the Health IT Module
+3.  **Attestation of Additional Behavior** - the tester confirms the Health IT Module
     conforms to requirements that are currently not verified through automated testing.
 
 These groups are intended to be run in order because later groups depend on data collected
@@ -125,7 +125,19 @@ Executing this group involves the following steps:
         sent in CRD requests. Provide the ids for these Organizations to assist in Inferno's validation.
         Note that one or both can be skipped if not known. The tests can still be executed and hook
         requests exchanged with Inferno in subsequent tests, but the tests will not fully pass.
+    *   **Order types supported by the Health IT Module**: leave selected only the order types
+        that the Health IT Module supports placing. Inferno expects the access token provided in
+        hook requests to grant at least read access to each selected order type.
 *   Click 'SUBMIT'.
+*   When registering Inferno's two discovery endpoints in the Health IT Module, grant Inferno
+    patient- or user-level read and search access to every resource type profiled in the selected
+    US Core version, at least read access to the selected order types, and optionally read and
+    search access to the other resource types that the Health IT Module will send or reference in
+    hook requests. Do not grant access to any other resource types, wildcard (`*`) scopes, or create,
+    update or delete access. The "Hook requests grant the requested scopes" test in the `order-sign`
+    group checks the `fhirAuthorization.scope` field of the hook requests against these rules. See
+    [Access Token Scopes](https://github.com/inferno-framework/davinci-crd-test-kit/wiki/Client-Details#access-token-scopes)
+    in the CRD Test Kit wiki for the specific resource types and how to decide which scopes to grant.
 
 These values are carried forward and locked in the later hook groups, so you only enter them once.
 
@@ -425,12 +437,12 @@ running the tests illustrates the basics of the group execution.
 2. Run the tests and wait while they complete.
 3. While most sub-groups will fail or skip, note that many tests in groups like "Patient Tests" do pass.
 
-### Step 7: Visual Inspection and Attestation
+### Step 7: Attestation of Additional Behavior
 
 Not every requirement can be verified automatically. This group collects attestations for the
 remaining requirements of the criterion.
 
-*   Select '3 Visual Inspection and Attestation'.
+*   Select '3 Attestation of Additional Behavior'.
 *   Each test asks you to confirm that the Health IT Module meets one or more **SHALL** requirements
     by selecting 'Yes' or 'No' in the input with the same name as the test before starting the run.
     You are responsible for confirming that the Health IT Module meets all requirements
@@ -458,3 +470,6 @@ on the name of an individual test to access these details on the following tabs 
 
 To print out a copy of the results, click the 'Report' icon in
 the menu on the left and then the 'Print' icon within that view.
+If you want to include details such as which must support elements
+were demonstrated and which were attested as unsupported, make sure
+that the "Show details" option is selected.
