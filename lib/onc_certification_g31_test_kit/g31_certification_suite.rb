@@ -9,6 +9,26 @@ require_relative 'g31_requirements'
 
 module ONCCertificationG31TestKit
   class G31CertificationSuite < Inferno::TestSuite
+    # Restricts the mocked response types of the imported CRD hook groups to Coverage Information.
+    G31_SELECTED_RESPONSE_TYPES_INPUT = {
+      description: %(
+        In the (g)(31) test kit, Inferno only supports [mocking](https://github.com/inferno-framework/davinci-crd-test-kit/wiki/Controlling-Simulated-Responses#mocked-responses)
+        the [Coverage Information](https://hl7.org/fhir/us/davinci-crd/2.2.1/en/cards.html#coverage-information-response-type)
+        response type. This means that when the "mock" response generation approach is selected Inferno's
+        response will only ever include `systemActions` and will not contain any `cards`.
+      ),
+      default: ['coverage_information'],
+      locked: true,
+      options: {
+        list_options: [
+          {
+            label: 'Coverage Information (systemAction)',
+            value: 'coverage_information'
+          }
+        ]
+      }
+    }.freeze
+
     id :g31_certification
     title 'ONC Certification (g)(31) Coverage Requirements Discovery API'
     short_title '(g)(31) CRD API'
@@ -312,25 +332,16 @@ module ONCCertificationG31TestKit
           order_sign.required
 
           order_sign.config(
-            inputs: {
-              order_sign_selected_response_types: {
-                default: ['coverage_information'],
-                locked: true,
-                options: {
-                  list_options: [
-                    {
-                      label: 'Coverage Information',
-                      value: 'coverage_information'
-                    }
-                  ]
-                }
-              }
-            }
+            inputs: { order_sign_selected_response_types: G31_SELECTED_RESPONSE_TYPES_INPUT }
           )
         end
 
         group from: :crd_v221_client_scenarios, exclude_optional: true
-        group from: :crd_v221_client_cross_hook, exclude_optional: true
+        group from: :crd_v221_client_cross_hook, exclude_optional: true do
+          config(
+            inputs: { cross_hooks_selected_response_types: G31_SELECTED_RESPONSE_TYPES_INPUT }
+          )
+        end
       end
     )
 

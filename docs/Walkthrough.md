@@ -46,6 +46,14 @@ within the [Coverage-Information](https://hl7.org/fhir/us/davinci-crd/2.2.1/en/S
 extension. See the CRD Test Kit wiki for [details on why Inferno requires testers
 to provide these responses](https://github.com/inferno-framework/davinci-crd-test-kit/wiki/Client-Details#tester-provided-responses)
 and [how to specify them](https://github.com/inferno-framework/davinci-crd-test-kit/wiki/Controlling-Simulated-Responses#tester-directed-custom-responses).
+
+Note that, unlike the CRD Test Kit, the (g)(31) tests only support
+[mocking](https://github.com/inferno-framework/davinci-crd-test-kit/wiki/Controlling-Simulated-Responses#mocked-responses)
+the [Coverage Information](https://hl7.org/fhir/us/davinci-crd/2.2.1/en/cards.html#coverage-information-response-type)
+response type. When Inferno mocks a response, it will contain only Coverage Information
+system actions and no `cards`. Any cards that testers want Inferno to return must be
+included in a tester-provided response template.
+
 If you have suggestions for how Inferno can better support testers in passing
 these CRD must support requirements, you can submit them via [GitHub issues](https://github.com/onc-healthit/onc-certification-g31-test-kit/issues).
 
@@ -209,7 +217,9 @@ To run the group:
     in the CRD Test Kit wiki for full details on how each approach works:
     *   *'Create simple mocks based on selected response types'*
         is the default and builds a simple, generic coverage-information system action indicating
-        that each submitted order is approved.
+        that each submitted order is approved. In the (g)(31) test kit, Coverage Information is the
+        only response type available for mocking, so mocked responses contain only `systemActions`
+        and never include any `cards`. To return cards, use a tester-provided template.
     *   *'Generate responses based on a tester-provided template'* lets you
         supply your own response in the **Custom response template for order-sign hook requests** input. This is necessary to
         set up scenarios tailored to the Health IT Module so that it can demonstrate all of the
