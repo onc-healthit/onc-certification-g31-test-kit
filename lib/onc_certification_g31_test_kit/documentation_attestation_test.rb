@@ -47,6 +47,8 @@ module ONCCertificationG31TestKit
           optional: true
 
     run do
+      add_message(:info, "Attestation notes: #{g31_documentation_notes}") if g31_documentation_notes.present?
+
       assert g31_documentation_supported == 'true',
              'Health IT Module did not demonstrate that complete technical documentation accompanies its ' \
              'supported API server capabilities.'
