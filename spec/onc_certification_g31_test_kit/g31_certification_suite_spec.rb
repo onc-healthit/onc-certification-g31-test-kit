@@ -63,6 +63,33 @@ RSpec.describe ONCCertificationG31TestKit::G31CertificationSuite do
     end
   end
 
+  # The imported CRD hook groups only support mocking Coverage Information responses in (g)(31), so
+  # their response type inputs are locked to that single choice everywhere they appear.
+  describe 'selected response types inputs' do
+    let(:expected_input) { ONCCertificationG31TestKit::G31CertificationSuite::G31_SELECTED_RESPONSE_TYPES_INPUT }
+
+    [:order_sign_selected_response_types, :cross_hooks_selected_response_types].each do |input_name|
+      context "with #{input_name}" do
+        let(:runnables_with_input) { all_runnables.select { |runnable| runnable.config.inputs.key?(input_name) } }
+
+        it 'is used by the suite' do
+          expect(runnables_with_input).to_not be_empty
+        end
+
+        it 'is locked to Coverage Information on every runnable that uses it' do
+          runnables_with_input.each do |runnable|
+            input = runnable.config.inputs[input_name]
+
+            expect(input.locked).to be(true), "#{runnable.id} does not lock #{input_name}"
+            expect(input.default).to eq(['coverage_information']), "#{runnable.id} default is #{input.default}"
+            expect(input.options).to eq(expected_input[:options]), "#{runnable.id} offers other options"
+            expect(input.description).to eq(expected_input[:description])
+          end
+        end
+      end
+    end
+  end
+
   describe 'optional exclusion' do
     it 'excludes every optional runnable, not just direct children of the imported groups' do
       optional = all_runnables.reject { |runnable| runnable == suite }.select(&:optional?)

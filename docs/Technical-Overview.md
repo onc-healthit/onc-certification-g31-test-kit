@@ -43,10 +43,10 @@ The design of the tests within this test kit reflects these principles:
   so that only the versions of the standard that were selected by the
   tester apply.
 * Not all requirements provided by the certification criterion or the
-  underlying standards can be tested using an automated tool. In these cases,
-  the system under test can attest that the requirement is met, or a tester
-  can choose to provide a method for visual inspection. Tests are provided
-  at the end of the test kit to ensure these are accomplished.
+  underlying standards can be tested using an automated tool. For these
+  requirements, testers do not need to provide evidence that the tested
+  system supports the requirement but will be asked to provide an
+  attestation of support.
 
 The (g)(31) Test Kit manages this complexity through standard software design
 practices and approaches, leveraging the functionality provided by the Ruby

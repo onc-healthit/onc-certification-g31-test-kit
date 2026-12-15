@@ -32,4 +32,34 @@ RSpec.describe ONCCertificationG31TestKit::DocumentationAttestationTest do
       expect(result.result).to eq('skip'), result.result_message
     end
   end
+
+  describe 'attestation notes' do
+    def messages_for(result)
+      Inferno::Repositories::Messages.new.messages_for_result(result.id)
+    end
+
+    it 'adds an info message containing the notes when notes are provided' do
+      notes = 'Documentation is published at https://example.com/api-docs'
+      result = run(test, g31_documentation_supported: 'true', g31_documentation_notes: notes)
+
+      expect(result.result).to eq('pass'), result.result_message
+      info_messages = messages_for(result).select { |message| message.type == 'info' }
+      expect(info_messages.map(&:message)).to include("Attestation notes: #{notes}")
+    end
+
+    it 'adds the notes message even when the attestation fails' do
+      notes = 'Documentation is still being written'
+      result = run(test, g31_documentation_supported: 'false', g31_documentation_notes: notes)
+
+      expect(result.result).to eq('fail'), result.result_message
+      expect(messages_for(result).map(&:message)).to include("Attestation notes: #{notes}")
+    end
+
+    it 'does not add a notes message when no notes are provided' do
+      result = run(test, g31_documentation_supported: 'true')
+
+      expect(result.result).to eq('pass'), result.result_message
+      expect(messages_for(result).map(&:message)).to_not include(a_string_starting_with('Attestation notes'))
+    end
+  end
 end

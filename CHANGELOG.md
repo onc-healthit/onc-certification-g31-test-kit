@@ -1,3 +1,6 @@
+# 1.1.0
+* ID-327: g31 updates and release v1.1.0 by @karlnaden in https://github.com/onc-healthit/onc-certification-g31-test-kit/pull/9
+
 # 1.0.1
 * ID-320: validator update and v1.0.1 by @karlnaden in https://github.com/onc-healthit/onc-certification-g31-test-kit/pull/7
 
