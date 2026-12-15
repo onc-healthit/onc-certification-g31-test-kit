@@ -353,7 +353,7 @@ module ONCCertificationG31TestKit
         description <<~DESCRIPTION
           #{crd_description.strip}
 
-          These tests also verify the visual inspection and attestation requirements of the
+          This group also includes additional attestations to verify requirements of the
           [§ 170.315(g)(31) certification
           criterion](https://healthit.gov/test-method/provider-prior-authorization-api-coverage-requirements-discovery).
         DESCRIPTION

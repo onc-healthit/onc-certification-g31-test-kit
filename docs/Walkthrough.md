@@ -136,7 +136,6 @@ Executing this group involves the following steps:
     *   **Order types supported by the Health IT Module**: leave selected only the order types
         that the Health IT Module supports placing. Inferno expects the access token provided in
         hook requests to grant at least read access to each selected order type.
-*   Click 'SUBMIT'.
 *   When registering Inferno's two discovery endpoints in the Health IT Module, grant Inferno
     patient- or user-level read and search access to every resource type profiled in the selected
     US Core version, at least read access to the selected order types, and optionally read and
@@ -146,6 +145,7 @@ Executing this group involves the following steps:
     group checks the `fhirAuthorization.scope` field of the hook requests against these rules. See
     [Access Token Scopes](https://github.com/inferno-framework/davinci-crd-test-kit/wiki/Client-Details#access-token-scopes)
     in the CRD Test Kit wiki for the specific resource types and how to decide which scopes to grant.
+*   Click 'SUBMIT'.
 
 These values are carried forward and locked in the later hook groups, so you only enter them once.
 
@@ -204,7 +204,7 @@ are four sub-groups, each with a particular role, though all must be run togethe
     Health IT Module.
 *   **1.2.1.2 Response Handling** - Validates the structure and content of Inferno's simulated responses,
     which must themselves be conformant and not include custom extensions. Testers also confirm
-    that the Health IT Module displayed information related to the Coverage Information
+    by visual inspection that the Health IT Module displayed information related to the Coverage Information
     response type appropriately as Inferno cannot automatically verify that display behavior.
 *   **1.2.1.3 Requests** - Validates the structure and content of each request.
 *   **1.2.1.4 Authorization** - Verifies the signed JWT used to authenticate the hook request.
@@ -216,7 +216,7 @@ To run the group:
     See [Controlling Simulated Responses](https://github.com/inferno-framework/davinci-crd-test-kit/wiki/Controlling-Simulated-Responses)
     in the CRD Test Kit wiki for full details on how each approach works:
     *   *'Create simple mocks based on selected response types'*
-        is the default and builds a simple, generic coverage-information system action indicating
+        is the default and builds a simple, generic Coverage Information system action indicating
         that each submitted order is approved. In the (g)(31) test kit, Coverage Information is the
         only response type available for mocking, so mocked responses contain only `systemActions`
         and never include any `cards`. To return cards, use a tester-provided template.
@@ -235,7 +235,7 @@ To run the group:
       a successful response or be associated with the session for conformance analysis.
 *   When the Health IT Module has sent its requests and received responses back from Inferno,
     click the link in the dialog to continue.
-*   A second 'User Action Required' dialog will ask you to attest that the Health IT
+*   A second 'User Action Required' dialog will ask you to visually confirm that the Health IT
     Module displayed the decision support details Inferno returned. Answer based on what
     you observed in the Health IT Module.
 
@@ -258,11 +258,11 @@ To run the group:
    within a few seconds, you should see order coverage information update along with
    details on the hook request and response in the frame at the right.
 1. In the Inferno tab, click the link in the dialog to continue the tests. A new dialog
-   will appear asking the tester to confirm that the returned responses were displayed
+   will appear asking the tester to visually confirm that the returned responses were displayed
    or otherwise made available to the user appropriately, including the coverage-information
    system action. Determining the right response is a judgment call, but return to
    the BR Provider tab and decide which choice to make based on what you see. At the
-   time of this writing the details from the coverage-information system action (e.g.,
+   time of this writing the details from the Coverage Information system action (e.g.,
    "covered" indication) were displayed in the list of signed orders. Inferno will then
    take a few moments to analyze the interactions and check them for conformance.
 
@@ -350,14 +350,15 @@ group to fall out of scope on the next run of this group.
             response details as in [step 3](#step-3-order-sign-hook-invocation),
             and run the tests. As in [step 3](#step-3-order-sign-hook-invocation),
             a "User Action Required" dialog will appear asking you to submit hook requests and once
-            you acknowledge they have been made you will be asked to attest to their correct display
+            you acknowledge they have been made you will be asked to visually confirm their correct display
             in the Health IT Module and then Inferno will check them for conformance.
     *   Indicate if there are any FHIR resource types profiled by CRD that Inferno should
         not expect to observe within requests made by the Health IT Module by deselecting
-        resource types from inputs "Order types supported by the Health IT Module" and "Supporting
-        resource types populated by the Health IT Module". By deselecting a
-        resource type, you attest that the related information is not captured or displayed
-        to users within the Health IT Module.
+        resource types from input "Supporting resource types populated by the Health IT Module".
+        By deselecting a resource type, you attest that the related information is not captured or
+        displayed to users within the Health IT Module. Note that order types in the "Order types
+        supported by the Health IT Module" input must be selected during the "Registration" group
+        in step 2.
 *   Once any additional invocations have been made, Inferno will check them in aggregate against
     the cross-invocation requirements, including:
     *   Must Support - Demonstrated coverage of must support elements, including:

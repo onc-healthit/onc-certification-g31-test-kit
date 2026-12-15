@@ -1,12 +1,9 @@
-module ONCCertificationG31TestKit
-  ATTESTATION_INPUT_INSTRUCTIONS = %(
-    Testers are responsible for confirming that their system meets all requirements associated with a test
-    before selecting "Yes" on the attestation input with the same name as the test. The text of the
-    attested requirement(s) for each input can be reviewed by clicking the "View Specification Requirements" link
-    in the "About" tab of the test with the same name.
-  ).freeze
+require 'davinci_crd_test_kit/client/v2.2.1/attestations/attestation_instructions'
 
+module ONCCertificationG31TestKit
   class DocumentationAttestationTest < Inferno::Test
+    include DaVinciCRDTestKit::V221::AttestationNotes
+
     ATTESTATION_TITLE = 'Health IT Module maintains complete technical documentation for its ' \
                         'supported API server capabilities'.freeze
     title ATTESTATION_TITLE
@@ -19,7 +16,7 @@ module ONCCertificationG31TestKit
     id :g31_documentation_attestation_test
     attestation
     verifies_requirements '170.315(g)(31)_HTI-4@7'
-    input_instructions ATTESTATION_INPUT_INSTRUCTIONS
+    input_instructions DaVinciCRDTestKit::V221::ATTESTATION_INPUT_INSTRUCTIONS
 
     input :g31_documentation_supported,
           title: ATTESTATION_TITLE,
@@ -47,7 +44,7 @@ module ONCCertificationG31TestKit
           optional: true
 
     run do
-      add_message(:info, "Attestation notes: #{g31_documentation_notes}") if g31_documentation_notes.present?
+      add_attestation_notes_message(g31_documentation_notes)
 
       assert g31_documentation_supported == 'true',
              'Health IT Module did not demonstrate that complete technical documentation accompanies its ' \
